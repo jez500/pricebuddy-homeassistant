@@ -1,0 +1,13 @@
+{
+  "domain": "pricebuddy",
+  "name": "PriceBuddy",
+  "codeowners": ["@jez500"],
+  "config_flow": true,
+  "dependencies": ["frontend", "http"],
+  "documentation": "https://github.com/jez500/pricebuddy-homeassistant",
+  "integration_type": "service",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/jez500/pricebuddy-homeassistant/issues",
+  "requirements": [],
+  "version": "0.2.3"
+}

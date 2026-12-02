@@ -1,0 +1,110 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to PriceBuddy",
+        "description": "Create an API token in PriceBuddy: open the user menu (top right) and select **API tokens**. The token needs the product list ability. Give it the account ability too, so Home Assistant can tell your accounts apart.",
+        "data": {
+          "url": "PriceBuddy URL",
+          "api_token": "API token",
+          "verify_ssl": "Verify the SSL certificate"
+        },
+        "data_description": {
+          "url": "The address of your PriceBuddy instance, for example http://192.168.1.20:8080",
+          "api_token": "The token that PriceBuddy showed when you created it",
+          "verify_ssl": "Turn this off only for a self-signed certificate"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Enter a new PriceBuddy API token",
+        "description": "PriceBuddy at {url} rejected the API token. Create a new token in PriceBuddy and enter it here.",
+        "data": {
+          "api_token": "API token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Home Assistant cannot connect to PriceBuddy. Check the URL.",
+      "invalid_auth": "PriceBuddy rejected the API token.",
+      "missing_ability": "The API token cannot list products. Create a token with the product list ability.",
+      "invalid_url": "The URL is not valid.",
+      "unknown": "An unexpected error occurred. Read the Home Assistant log."
+    },
+    "abort": {
+      "already_configured": "This PriceBuddy account is already configured.",
+      "reauth_successful": "The new API token works."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "PriceBuddy options",
+        "data": {
+          "scan_interval": "Poll interval"
+        },
+        "data_description": {
+          "scan_interval": "How often Home Assistant reads PriceBuddy, in minutes. PriceBuddy checks the store prices on its own schedule."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "products": {
+        "name": "Tracked products",
+        "unit_of_measurement": "products"
+      },
+      "good_deals": {
+        "name": "Good deals",
+        "unit_of_measurement": "products"
+      },
+      "lowest_prices": {
+        "name": "At lowest price",
+        "unit_of_measurement": "products"
+      },
+      "targets_reached": {
+        "name": "Target price reached",
+        "unit_of_measurement": "products"
+      },
+      "needs_attention": {
+        "name": "Needs attention",
+        "unit_of_measurement": "products"
+      },
+      "price": {
+        "name": "Price"
+      },
+      "best_store": {
+        "name": "Best store"
+      },
+      "trend": {
+        "name": "Trend",
+        "state": {
+          "up": "Up",
+          "down": "Down",
+          "lowest": "Lowest",
+          "none": "No change"
+        }
+      },
+      "last_update": {
+        "name": "Last update"
+      }
+    },
+    "binary_sensor": {
+      "good_deal": {
+        "name": "Good deal"
+      },
+      "lowest_price": {
+        "name": "Lowest price"
+      },
+      "target_reached": {
+        "name": "Target price reached"
+      },
+      "in_stock": {
+        "name": "In stock"
+      },
+      "needs_attention": {
+        "name": "Needs attention"
+      }
+    }
+  }
+}
