@@ -309,10 +309,13 @@ Contributions are welcome. Open an issue or pull request if you have a bug fix, 
 
 ```shell
 uv venv .venv
-uv pip install --python .venv/bin/python pytest-homeassistant-custom-component
+uv pip install --python .venv/bin/python -r requirements_test.txt
 .venv/bin/python -m pytest
 uvx ruff check custom_components tests
+uvx ruff format custom_components tests
 ```
+
+GitHub Actions runs these checks, the card build and the Home Assistant and HACS validators on every pull request. See `.github/workflows/ci.yml`.
 
 ### Dashboard cards
 
@@ -330,3 +333,7 @@ Change the version in `custom_components/pricebuddy/manifest.json` for each rele
 ## Supporting development
 
 See [supporting the project](https://pricebuddy.jez.me/support-project.html) for ways to help keep PriceBuddy moving.
+
+## License
+
+PriceBuddy for Home Assistant is licensed under the [GNU General Public License v3.0](LICENSE).

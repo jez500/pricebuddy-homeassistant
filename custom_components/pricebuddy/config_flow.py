@@ -89,9 +89,7 @@ class PriceBuddyConfigFlow(ConfigFlow, domain=DOMAIN):
 
     VERSION = 1
 
-    async def async_step_user(
-        self, user_input: dict[str, Any] | None = None
-    ) -> ConfigFlowResult:
+    async def async_step_user(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Ask for the PriceBuddy URL and an API token."""
         errors: dict[str, str] = {}
         if user_input is not None:
@@ -100,9 +98,7 @@ class PriceBuddyConfigFlow(ConfigFlow, domain=DOMAIN):
             if not urlparse(url).hostname:
                 errors[CONF_URL] = "invalid_url"
             else:
-                user, error = await _async_validate(
-                    self, url, token, user_input[CONF_VERIFY_SSL]
-                )
+                user, error = await _async_validate(self, url, token, user_input[CONF_VERIFY_SSL])
                 if error:
                     errors["base"] = error
                 else:
@@ -113,7 +109,11 @@ class PriceBuddyConfigFlow(ConfigFlow, domain=DOMAIN):
                     )
                     self._abort_if_unique_id_configured()
                     host = urlparse(url).hostname
-                    title = f"PriceBuddy ({user['name']})" if user.get("name") else f"PriceBuddy ({host})"
+                    title = (
+                        f"PriceBuddy ({user['name']})"
+                        if user.get("name")
+                        else f"PriceBuddy ({host})"
+                    )
                     return self.async_create_entry(
                         title=title,
                         data={
@@ -129,9 +129,7 @@ class PriceBuddyConfigFlow(ConfigFlow, domain=DOMAIN):
             errors=errors,
         )
 
-    async def async_step_reauth(
-        self, entry_data: Mapping[str, Any]
-    ) -> ConfigFlowResult:
+    async def async_step_reauth(self, entry_data: Mapping[str, Any]) -> ConfigFlowResult:
         """Start re-authentication after PriceBuddy rejects the token."""
         return await self.async_step_reauth_confirm()
 
@@ -170,18 +168,14 @@ class PriceBuddyConfigFlow(ConfigFlow, domain=DOMAIN):
 class PriceBuddyOptionsFlow(OptionsFlowWithReload):
     """Handle the PriceBuddy options."""
 
-    async def async_step_init(
-        self, user_input: dict[str, Any] | None = None
-    ) -> ConfigFlowResult:
+    async def async_step_init(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Ask for the poll interval."""
         if user_input is not None:
             return self.async_create_entry(
                 data={CONF_SCAN_INTERVAL: int(user_input[CONF_SCAN_INTERVAL])}
             )
 
-        current = self.config_entry.options.get(
-            CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL_MINUTES
-        )
+        current = self.config_entry.options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL_MINUTES)
         return self.async_show_form(
             step_id="init",
             data_schema=vol.Schema(

@@ -228,7 +228,5 @@ class PriceBuddyCoordinator(DataUpdateCoordinator[PriceBuddyData]):
                 continue
 
             for segment in (SEGMENT_GOOD, SEGMENT_LOWEST):
-                if new.in_segment(segment, product_id) and not old.in_segment(
-                    segment, product_id
-                ):
+                if new.in_segment(segment, product_id) and not old.in_segment(segment, product_id):
                     self.hass.bus.async_fire(EVENT_NEW_DEAL, {**base, "deal": segment})

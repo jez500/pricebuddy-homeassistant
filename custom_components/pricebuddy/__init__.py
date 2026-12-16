@@ -56,8 +56,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: PriceBuddyConfigEntry) -
             return
         device_registry = dr.async_get(hass)
         current = {
-            product_device_identifier(entry, product_id)
-            for product_id in coordinator.data.products
+            product_device_identifier(entry, product_id) for product_id in coordinator.data.products
         }
         for device in dr.async_entries_for_config_entry(device_registry, entry.entry_id):
             product_ids = {

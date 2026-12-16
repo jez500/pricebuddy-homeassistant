@@ -1,0 +1,4 @@
+# Test dependencies for the integration. CI installs this file.
+# pytest-homeassistant-custom-component pins Home Assistant, pytest and the
+# pytest plugins that the tests need.
+pytest-homeassistant-custom-component==0.13.375

@@ -64,7 +64,9 @@ def listing(**overrides: Any) -> dict[str, Any]:
     return entry
 
 
-def product(product_id: int, title: str, price_cache: list[dict[str, Any]], **overrides: Any) -> dict[str, Any]:
+def product(
+    product_id: int, title: str, price_cache: list[dict[str, Any]], **overrides: Any
+) -> dict[str, Any]:
     """Return a product in the shape that the API sends."""
     data = {
         "id": product_id,
@@ -104,8 +106,20 @@ def default_products() -> list[dict[str, Any]]:
             1,
             "Hard Drive",
             [
-                listing(store_name="Store B", url="https://b.example/hd", price=189.0, unit_price=189.0, trend="lowest"),
-                listing(store_name="Store A", url="https://a.example/hd", price=250.0, unit_price=250.0, trend="up"),
+                listing(
+                    store_name="Store B",
+                    url="https://b.example/hd",
+                    price=189.0,
+                    unit_price=189.0,
+                    trend="lowest",
+                ),
+                listing(
+                    store_name="Store A",
+                    url="https://a.example/hd",
+                    price=250.0,
+                    unit_price=250.0,
+                    trend="up",
+                ),
             ],
             notify_price=200,
         ),
@@ -114,7 +128,12 @@ def default_products() -> list[dict[str, Any]]:
             2,
             "Rum 1L",
             [
-                listing(store_name="Cheap Liquor", price=40.0, unit_price=40.0, availability="out_of_stock"),
+                listing(
+                    store_name="Cheap Liquor",
+                    price=40.0,
+                    unit_price=40.0,
+                    availability="out_of_stock",
+                ),
                 listing(store_name="Bottle Shop", price=52.0, unit_price=52.0, trend="down"),
             ],
             notify_price=45,
@@ -123,7 +142,15 @@ def default_products() -> list[dict[str, Any]]:
         product(
             3,
             "Liqueur",
-            [listing(store_name="Dan", price=20.0, unit_price=20.0, availability="out_of_stock", trend="none")],
+            [
+                listing(
+                    store_name="Dan",
+                    price=20.0,
+                    unit_price=20.0,
+                    availability="out_of_stock",
+                    trend="none",
+                )
+            ],
         ),
     ]
 
@@ -161,7 +188,12 @@ def list_body(items: list[dict[str, Any]], page: int = 1, last_page: int = 1) ->
     return {
         "data": items,
         "links": {},
-        "meta": {"current_page": page, "last_page": last_page, "per_page": 100, "total": len(items)},
+        "meta": {
+            "current_page": page,
+            "last_page": last_page,
+            "per_page": 100,
+            "total": len(items),
+        },
     }
 
 
@@ -187,12 +219,18 @@ def mock_api(aioclient_mock: AiohttpClientMocker) -> MockApi:
     ) -> None:
         aioclient_mock.clear_requests()
         products = default_products() if products is None else products
-        segments = {"good": [1], "lowest": [1], "alerts": [1, 2], "attention": []} if segments is None else segments
+        segments = (
+            {"good": [1], "lowest": [1], "alerts": [1, 2], "attention": []}
+            if segments is None
+            else segments
+        )
         for name in ("good", "lowest", "alerts", "attention"):
             aioclient_mock.get(
                 f"{URL}/api/products?filter[segment]={name}",
                 status=segments_status,
-                json=list_body([{"id": pid} for pid in segments.get(name, [])]) if segments_status == 200 else {"message": "bad"},
+                json=list_body([{"id": pid} for pid in segments.get(name, [])])
+                if segments_status == 200
+                else {"message": "bad"},
             )
         insights = {1: hard_drive_insights()} if insights is None else insights
         for item in products:

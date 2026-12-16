@@ -70,7 +70,9 @@ async def async_setup_entry(
         if supported or not description.needs_segments
     ]
 
-    def _factory(coordinator: PriceBuddyCoordinator, product_id: int) -> Iterable[BinarySensorEntity]:
+    def _factory(
+        coordinator: PriceBuddyCoordinator, product_id: int
+    ) -> Iterable[BinarySensorEntity]:
         return (
             ProductBinarySensor(coordinator, product_id, description)
             for description in descriptions

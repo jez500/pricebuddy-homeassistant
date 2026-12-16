@@ -50,7 +50,11 @@ async def test_user_flow_without_account_ability(hass: HomeAssistant, mock_api: 
     [(401, "invalid_auth"), (403, "missing_ability"), (500, "cannot_connect")],
 )
 async def test_user_flow_errors(
-    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker, mock_api: MockApi, status: int, error: str
+    hass: HomeAssistant,
+    aioclient_mock: AiohttpClientMocker,
+    mock_api: MockApi,
+    status: int,
+    error: str,
 ) -> None:
     """The form shows an error, and the user can try again."""
     aioclient_mock.get(f"{URL}/api/products", status=status)
@@ -83,7 +87,9 @@ async def test_user_flow_already_configured(
     assert result["reason"] == "already_configured"
 
 
-async def test_reauth_flow(hass: HomeAssistant, mock_api: MockApi, config_entry: MockConfigEntry) -> None:
+async def test_reauth_flow(
+    hass: HomeAssistant, mock_api: MockApi, config_entry: MockConfigEntry
+) -> None:
     """A new token replaces the old token."""
     mock_api()
     config_entry.add_to_hass(hass)
@@ -92,7 +98,9 @@ async def test_reauth_flow(hass: HomeAssistant, mock_api: MockApi, config_entry:
 
     result = await config_entry.start_reauth_flow(hass)
     assert result["step_id"] == "reauth_confirm"
-    result = await hass.config_entries.flow.async_configure(result["flow_id"], {"api_token": "2|new"})
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"api_token": "2|new"}
+    )
     await hass.async_block_till_done()
 
     assert result["type"] is FlowResultType.ABORT
@@ -100,7 +108,9 @@ async def test_reauth_flow(hass: HomeAssistant, mock_api: MockApi, config_entry:
     assert config_entry.data["api_token"] == "2|new"
 
 
-async def test_options_flow(hass: HomeAssistant, mock_api: MockApi, config_entry: MockConfigEntry) -> None:
+async def test_options_flow(
+    hass: HomeAssistant, mock_api: MockApi, config_entry: MockConfigEntry
+) -> None:
     """The user can change the poll interval."""
     mock_api()
     config_entry.add_to_hass(hass)
@@ -108,7 +118,9 @@ async def test_options_flow(hass: HomeAssistant, mock_api: MockApi, config_entry
     await hass.async_block_till_done()
 
     result = await hass.config_entries.options.async_init(config_entry.entry_id)
-    result = await hass.config_entries.options.async_configure(result["flow_id"], {CONF_SCAN_INTERVAL: 30})
+    result = await hass.config_entries.options.async_configure(
+        result["flow_id"], {CONF_SCAN_INTERVAL: 30}
+    )
     await hass.async_block_till_done()
 
     assert result["type"] is FlowResultType.CREATE_ENTRY

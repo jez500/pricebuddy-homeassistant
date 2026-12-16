@@ -20,7 +20,9 @@ VERSION = json.loads(MANIFEST.read_text())["version"]
 CARD_URL = "/pricebuddy/pricebuddy-deals-card.js"
 
 
-async def _setup_two_entries(hass: HomeAssistant, mock_api: MockApi, config_entry: MockConfigEntry) -> MockConfigEntry:
+async def _setup_two_entries(
+    hass: HomeAssistant, mock_api: MockApi, config_entry: MockConfigEntry
+) -> MockConfigEntry:
     mock_api()
     config_entry.add_to_hass(hass)
     second = MockConfigEntry(

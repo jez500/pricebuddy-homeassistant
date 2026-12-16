@@ -1,6 +1,7 @@
 {
   "domain": "pricebuddy",
   "name": "PriceBuddy",
+  "categories": ["productivity_information.shopping_groceries"],
   "codeowners": ["@jez500"],
   "config_flow": true,
   "dependencies": ["frontend", "http"],

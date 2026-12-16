@@ -272,9 +272,7 @@ class PriceBuddyClient:
                     if response.status == 401:
                         raise PriceBuddyAuthError("PriceBuddy rejected the API token")
                     if response.status == 403:
-                        raise PriceBuddyPermissionError(
-                            f"The API token cannot access {path}"
-                        )
+                        raise PriceBuddyPermissionError(f"The API token cannot access {path}")
                     if response.status in (400, 404, 422):
                         raise PriceBuddyUnsupportedError(
                             f"PriceBuddy does not support {path} ({response.status})"
