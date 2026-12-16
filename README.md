@@ -333,3 +333,7 @@ Change the version in `custom_components/pricebuddy/manifest.json` for each rele
 ## Supporting development
 
 See [supporting the project](https://pricebuddy.jez.me/support-project.html) for ways to help keep PriceBuddy moving.
+
+## License
+
+PriceBuddy for Home Assistant is licensed under the [GNU General Public License v3.0](LICENSE).
