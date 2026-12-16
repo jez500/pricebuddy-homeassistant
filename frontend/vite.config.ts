@@ -50,8 +50,8 @@ export default defineConfig(({ mode }) => ({
     target: "es2021",
     minify: false,
     sourcemap: false,
-    rollupOptions: {
-      output: { inlineDynamicImports: true },
+    rolldownOptions: {
+      output: { codeSplitting: false },
     },
   },
 }));
