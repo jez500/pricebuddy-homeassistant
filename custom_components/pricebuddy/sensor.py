@@ -109,7 +109,9 @@ class PriceBuddyHubSensor(PriceBuddyHubEntity, SensorEntity):
 
     entity_description: HubSensorDescription
 
-    def __init__(self, coordinator: PriceBuddyCoordinator, description: HubSensorDescription) -> None:
+    def __init__(
+        self, coordinator: PriceBuddyCoordinator, description: HubSensorDescription
+    ) -> None:
         """Initialize the sensor."""
         super().__init__(coordinator, description.key)
         self.entity_description = description

@@ -48,7 +48,14 @@ def test_product_without_listings() -> None:
 
 @pytest.mark.parametrize(
     ("availability", "in_stock"),
-    [(None, True), ("", True), ("in_stock", True), ("InStock", True), ("out_of_stock", False), ("pre_order", False)],
+    [
+        (None, True),
+        ("", True),
+        ("in_stock", True),
+        ("InStock", True),
+        ("out_of_stock", False),
+        ("pre_order", False),
+    ],
 )
 def test_listing_stock_values(availability: str | None, in_stock: bool) -> None:
     """Only empty and in-stock values count as in stock."""
@@ -70,7 +77,9 @@ def test_history_is_not_kept() -> None:
     assert "history" not in item.listings[0].as_dict()
 
 
-async def test_get_products_follows_pages(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker) -> None:
+async def test_get_products_follows_pages(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
+) -> None:
     """The client reads every page of the product list."""
     first, second, third = default_products()
     aioclient_mock.get(f"{URL}/api/products?page=1", json=list_body([first, second], 1, 2))
@@ -106,15 +115,21 @@ async def test_http_errors(
         await client.async_get_products()
 
 
-async def test_html_reply_is_a_connection_error(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker) -> None:
+async def test_html_reply_is_a_connection_error(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
+) -> None:
     """A wrong URL that returns HTML gives a clear error."""
-    aioclient_mock.get(f"{URL}/api/products", text="<html></html>", headers={"Content-Type": "text/html"})
+    aioclient_mock.get(
+        f"{URL}/api/products", text="<html></html>", headers={"Content-Type": "text/html"}
+    )
     client = PriceBuddyClient(async_get_clientsession(hass), URL, "token")
     with pytest.raises(PriceBuddyConnectionError):
         await client.async_get_products()
 
 
-async def test_user_without_ability_returns_none(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker) -> None:
+async def test_user_without_ability_returns_none(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker
+) -> None:
     """A token without the account ability still works."""
     aioclient_mock.get(f"{URL}/api/user", status=403)
     client = PriceBuddyClient(async_get_clientsession(hass), URL, "token")

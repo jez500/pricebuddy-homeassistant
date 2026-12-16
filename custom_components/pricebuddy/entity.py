@@ -24,9 +24,7 @@ def hub_device_identifier(entry: PriceBuddyConfigEntry) -> tuple[str, str]:
     return (DOMAIN, entry.entry_id)
 
 
-def product_device_identifier(
-    entry: PriceBuddyConfigEntry, product_id: int
-) -> tuple[str, str]:
+def product_device_identifier(entry: PriceBuddyConfigEntry, product_id: int) -> tuple[str, str]:
     """Return the device identifier of one product."""
     return (DOMAIN, f"{entry.entry_id}_product_{product_id}")
 
@@ -109,9 +107,7 @@ def async_setup_product_entities(
             return
         known.update(new_ids)
         async_add_entities(
-            entity
-            for product_id in sorted(new_ids)
-            for entity in factory(coordinator, product_id)
+            entity for product_id in sorted(new_ids) for entity in factory(coordinator, product_id)
         )
 
     _add_new_products()

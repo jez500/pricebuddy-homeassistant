@@ -32,7 +32,9 @@ async def _poll(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -> None:
     await hass.async_block_till_done(wait_background_tasks=True)
 
 
-async def test_setup_creates_entities(hass: HomeAssistant, mock_api: MockApi, config_entry: MockConfigEntry) -> None:
+async def test_setup_creates_entities(
+    hass: HomeAssistant, mock_api: MockApi, config_entry: MockConfigEntry
+) -> None:
     """Setup creates hub sensors and the entities of each product."""
     mock_api()
     await _setup(hass, config_entry)
@@ -86,7 +88,9 @@ async def test_setup_creates_entities(hass: HomeAssistant, mock_api: MockApi, co
     )
     assert device.name == "Hard Drive"
     assert device.configuration_url == "http://pricebuddy.local/admin/products/1"
-    hub = device_registry.async_get_device_by_identifier((DOMAIN, config_entry.entry_id), config_entry.entry_id)
+    hub = device_registry.async_get_device_by_identifier(
+        (DOMAIN, config_entry.entry_id), config_entry.entry_id
+    )
     assert device.via_device_id == hub.id
 
 
@@ -103,7 +107,9 @@ async def test_old_pricebuddy_without_segments(
     assert hass.states.get("binary_sensor.hard_drive_good_deal") is None
 
 
-async def test_bad_token_starts_reauth(hass: HomeAssistant, mock_api: MockApi, aioclient_mock, config_entry: MockConfigEntry) -> None:
+async def test_bad_token_starts_reauth(
+    hass: HomeAssistant, mock_api: MockApi, aioclient_mock, config_entry: MockConfigEntry
+) -> None:
     """A rejected token starts the re-authentication flow."""
     aioclient_mock.get("http://pricebuddy.local/api/products", status=401)
     await _setup(hass, config_entry)
@@ -114,7 +120,10 @@ async def test_bad_token_starts_reauth(hass: HomeAssistant, mock_api: MockApi, a
 
 
 async def test_events_and_new_products(
-    hass: HomeAssistant, mock_api: MockApi, config_entry: MockConfigEntry, freezer: FrozenDateTimeFactory
+    hass: HomeAssistant,
+    mock_api: MockApi,
+    config_entry: MockConfigEntry,
+    freezer: FrozenDateTimeFactory,
 ) -> None:
     """A poll fires events for drops and new deals, and adds new products."""
     mock_api()
@@ -125,7 +134,9 @@ async def test_events_and_new_products(
     products = default_products()
     products[1]["price_cache"][1]["price"] = 44.0  # Rum drops from 52 to 44.
     products.append(product(4, "Headphones", [listing(price=300.0, unit_price=300.0)]))
-    mock_api(products=products, segments={"good": [1, 2], "lowest": [1], "alerts": [], "attention": []})
+    mock_api(
+        products=products, segments={"good": [1, 2], "lowest": [1], "alerts": [], "attention": []}
+    )
     await _poll(hass, freezer)
 
     assert len(drops) == 1
@@ -142,14 +153,20 @@ async def test_events_and_new_products(
 
 
 async def test_deleted_product_is_removed(
-    hass: HomeAssistant, mock_api: MockApi, config_entry: MockConfigEntry, freezer: FrozenDateTimeFactory
+    hass: HomeAssistant,
+    mock_api: MockApi,
+    config_entry: MockConfigEntry,
+    freezer: FrozenDateTimeFactory,
 ) -> None:
     """A product deleted in PriceBuddy loses its device and entities."""
     mock_api()
     await _setup(hass, config_entry)
     device_registry = dr.async_get(hass)
     identifier = (DOMAIN, f"{config_entry.entry_id}_product_3")
-    assert device_registry.async_get_device_by_identifier(identifier, config_entry.entry_id) is not None
+    assert (
+        device_registry.async_get_device_by_identifier(identifier, config_entry.entry_id)
+        is not None
+    )
 
     mock_api(products=default_products()[:2])
     await _poll(hass, freezer)
@@ -159,7 +176,9 @@ async def test_deleted_product_is_removed(
     assert hass.states.get("sensor.pricebuddy_tracked_products").state == "2"
 
 
-async def test_unload(hass: HomeAssistant, mock_api: MockApi, config_entry: MockConfigEntry) -> None:
+async def test_unload(
+    hass: HomeAssistant, mock_api: MockApi, config_entry: MockConfigEntry
+) -> None:
     """The entry unloads."""
     mock_api()
     await _setup(hass, config_entry)
